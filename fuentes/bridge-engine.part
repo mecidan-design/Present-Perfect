@@ -125,3 +125,82 @@ function barajarOpciones(lista){
   box.appendChild(el("p", "gq", "Press the button and the first time word appears. A wrong answer costs you " + W.penalty + " seconds."));
   paintClock();
 })();
+
+/* ============================================================
+   TENSEWRITE: dos pasos por oracion
+   Paso 1: identificar el tiempo (past simple o present perfect).
+   Paso 2: escribir la oracion entera en ESE tiempo y en la forma que
+   marca el signo (+) (-) (?).
+   Cada item vale dos puntos, uno por paso: asi la docente ve si el chico
+   se equivoco al ELEGIR el tiempo o al ESCRIBIRLO. Es una sola entrada
+   ("tw") en el corrector, con un solo cartel de explicacion.
+   ============================================================ */
+function renderTenseWrite(st, t){
+  var NOMBRES = ["Past simple", "Present perfect"];
+  var i, j;
+
+  function fila(rotulo){
+    var f = el("div", "twrow");
+    f.appendChild(el("span", "twlab", rotulo));
+    return f;
+  }
+
+  if(t.example){
+    var ex = t.example;
+    var m = el("div", "item model");
+    var p = el("p", "prompt");
+    p.appendChild(el("span", "rn zero", String(ex.n)));
+    var sp = el("span");
+    sp.appendChild(document.createTextNode(ex.prompt));
+    sp.appendChild(el("span", "exampletag", "example"));
+    p.appendChild(sp);
+    m.appendChild(p);
+    var f1 = fila("1 · Tense");
+    f1.appendChild(el("span", "pickbtn good", NOMBRES[ex.tense === "past" ? 0 : 1]));
+    m.appendChild(f1);
+    var f2 = fila("2 · Sentence");
+    f2.appendChild(el("span", "donetext", ex.gap));
+    m.appendChild(f2);
+    st.body.appendChild(m);
+  }
+
+  for(i = 0; i < t.items.length; i++){
+    var d = t.items[i];
+    /* las dos opciones son siempre las mismas y en el mismo orden, como los
+       botones del calentamiento: lo que cambia de un item a otro es cual es
+       la correcta, y el orden de los items no sigue ningun patron */
+    d.options = NOMBRES.slice();
+    d.correct = (d.tense === "past") ? 0 : 1;
+    var id = REG.push({ data: d }) - 1;
+    var item = el("div", "item");
+    item.setAttribute("data-id", String(id));
+    var pr = el("p", "prompt");
+    pr.appendChild(el("span", "rn", String(d.n)));
+    pr.appendChild(el("span", null, d.prompt));
+    item.appendChild(pr);
+
+    var r1 = fila("1 · Tense");
+    var g = el("span", "optgroup");
+    g.setAttribute("data-sel", "-1");
+    var btns = [];
+    for(j = 0; j < NOMBRES.length; j++){
+      var b = el("button", "pickbtn", NOMBRES[j]);
+      b.type = "button";
+      b.setAttribute("data-opt", String(j));
+      b.addEventListener("click", onPick);
+      g.appendChild(b);
+      btns.push(b);
+    }
+    r1.appendChild(g);
+    item.appendChild(r1);
+
+    var r2 = fila("2 · Sentence");
+    var inp = mkInput("w-l", "Write the whole sentence here.");
+    r2.appendChild(inp);
+    item.appendChild(r2);
+    st.body.appendChild(item);
+
+    st.entries.push({ kind: "tw", inputs: [{ el: inp, answers: d.answers }],
+                      group: g, btns: btns, data: d, holder: item, exp: item });
+  }
+}

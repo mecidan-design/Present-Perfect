@@ -26,7 +26,9 @@ def leer(f):
 
 
 def swap(s, old, new, que):
-    assert old in s, "no encuentro " + que
+    # exactamente una vez: si el motor cambia y el texto aparece dos veces, o
+    # ninguna, mejor que el build se detenga a que parchee el lugar equivocado
+    assert s.count(old) == 1, "%s: aparece %d veces en el motor" % (que, s.count(old))
     return s.replace(old, new, 1)
 
 
@@ -48,6 +50,31 @@ engine = swap(engine,
     'row.appendChild(el("span", "who", ln.who + ":"));',
     'if(ln.who) row.appendChild(el("span", "who", ln.who + ":"));',
     "el rotulo del hablante en renderChoice")
+
+# el tipo nuevo "tensewrite" (identificar el tiempo + escribir la oracion):
+# se despacha igual que los demas...
+engine = swap(engine,
+    '  if(t.type === "cloze")  renderCloze(st, t);',
+    '  if(t.type === "cloze")  renderCloze(st, t);\n'
+    '  if(t.type === "tensewrite") renderTenseWrite(st, t);',
+    "el despachador de renderTrial")
+
+# ...y el corrector lo trata como las dos cosas que es: un campo de texto
+# (la oracion) MAS una eleccion (el tiempo). Cada una suma su punto, y hay
+# un solo cartel de explicacion para el item.
+engine = swap(engine,
+    '    if(e.kind === "input" || e.kind === "match"){',
+    '    if(e.kind === "input" || e.kind === "match" || e.kind === "tw"){',
+    "la correccion de los campos de texto")
+engine = swap(engine,
+    '    if(e.kind === "pick"){\n      var sel',
+    '    if(e.kind === "pick" || e.kind === "tw"){\n      var sel',
+    "la correccion de la eleccion")
+engine = swap(engine,
+    '    if(e.kind === "pick")  answer = e.data.options[e.data.correct];',
+    '    if(e.kind === "pick")  answer = e.data.options[e.data.correct];\n'
+    '    if(e.kind === "tw")    answer = e.data.options[e.data.correct] + "  \\u00b7  " + e.data.solution;',
+    "la linea de la respuesta")
 
 # el calentamiento y el sorteo de opciones, justo antes del arranque
 engine = swap(engine,

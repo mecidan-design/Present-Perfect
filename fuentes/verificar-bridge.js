@@ -51,14 +51,23 @@ const D = ctx.DATA;
 
 console.log("\n== 3. la estructura que se pidio ==");
 const tipos = D.trials.map(t => t.type);
-const esperado = ["cloze", "choice", "choice", "write", "write"];
+const esperado = ["cloze", "choice", "choice", "tensewrite", "tensewrite"];
 if(JSON.stringify(tipos) === JSON.stringify(esperado))
-  ok("5 ejercicios en el orden pedido: lectura, dos de identificar, dos de escribir");
+  ok("5 ejercicios en el orden pedido: lectura, dos de identificar, dos de identificar-y-escribir");
 else bad("los tipos son " + tipos.join(", ") + " y deberian ser " + esperado.join(", "));
 if(D.warmup && D.warmup.cards.length >= 10) ok("hay un calentamiento con " + D.warmup.cards.length + " cartas");
 else bad("falta el calentamiento");
 if(/Past Simple vs|then and now/i.test(D.meta.title) || /Then and Now/.test(D.meta.title)) ok("titulo tematico: " + D.meta.title);
 else bad("el titulo no es tematico: " + D.meta.title);
+
+/* La lectura tiene que ser LARGA: muchos huecos y bastante texto */
+const lect = D.trials[0];
+const palabras = lect.text.replace(/\{\d+\}/g, " ").split(/\s+/).filter(Boolean).length;
+/* La primera version tenia 9 huecos y unas 125 palabras: el profesor pidio mas larga. */
+if(lect.items.length >= 16) ok("la lectura tiene " + lect.items.length + " huecos (mas el ejemplo): el doble que la primera version");
+else bad("la lectura tiene solo " + lect.items.length + " huecos: tiene que ser larga (16 o mas)");
+if(palabras >= 220) ok("la lectura tiene " + palabras + " palabras");
+else bad("la lectura tiene " + palabras + " palabras: es corta (220 o mas)");
 
 console.log("\n== 4. el calentamiento ==");
 const pas = D.warmup.cards.filter(c => c.answer === "past").length;
@@ -81,6 +90,13 @@ console.log("\n== 5. autoconsistencia: la solucion que se muestra, se acepta =="
 let probadas = 0;
 D.trials.forEach(t => {
   (t.items || []).forEach(d => {
+    if(t.type === "tensewrite"){
+      /* dos pasos, dos puntos: el tiempo y la oracion */
+      if(d.tense !== "past" && d.tense !== "perfect") bad(t.key + " item " + d.n + ": le falta el tiempo correcto (tense)");
+      else if(d.tense !== tiempoDe(d.solution)) bad(t.key + " item " + d.n + ": dice tense=" + d.tense + " pero la solucion esta en " + tiempoDe(d.solution));
+      if(!d.solution || !matches(d.solution, d.answers)) bad(t.key + " item " + d.n + ": la solucion \"" + d.solution + "\" NO la acepta su corrector");
+      else probadas += 2;
+    }
     if(t.type === "cloze" || t.type === "write"){
       if(!d.solution || !matches(d.solution, d.answers)) bad(t.key + " item " + d.n + ": la solucion \"" + d.solution + "\" NO la acepta su corrector");
       else probadas++;
@@ -93,7 +109,8 @@ D.trials.forEach(t => {
     }
     if(!d.why || !d.tip) bad(t.key + " item " + d.n + ": le falta why o tip");
   });
-  if(t.example && t.type === "write" && !t.example.gap) bad(t.key + ": el ejemplo no tiene respuesta");
+  if(t.example && (t.type === "write" || t.type === "tensewrite") && !t.example.gap) bad(t.key + ": el ejemplo no tiene respuesta");
+  if(t.example && t.type === "tensewrite" && t.example.tense !== "past" && t.example.tense !== "perfect") bad(t.key + ": el ejemplo no dice su tiempo");
 });
 ok(probadas + " respuestas comprobadas contra su propio corrector");
 
@@ -191,10 +208,15 @@ const b2 = D.trials[1], b3 = D.trials[2];
 });
 /* que los tiempos no vengan en bloque: no mas de 3 seguidos iguales */
 function racha(arr){ let m = 1, c = 1; for(let i = 1; i < arr.length; i++){ c = arr[i] === arr[i-1] ? c + 1 : 1; if(c > m) m = c; } return m; }
+/* Pero una alternancia perfecta (A B A B A B) es tambien un patron: se adivina.
+   Se mide el tramo mas largo en que cada item cambia de tiempo respecto del anterior. */
+function alternancia(arr){ let m = 1, c = 1; for(let i = 1; i < arr.length; i++){ c = arr[i] !== arr[i-1] ? c + 1 : 1; if(c > m) m = c; } return m; }
 [["I", pI], ["II", b2.items.map(d => tiempoDe(d.options[d.correct]))], ["III", b3.items.map(d => tiempoDe(d.options[d.correct]))],
  ["IV", b4.items.map(d => tiempoDe(d.solution))], ["V", b5.items.map(d => tiempoDe(d.solution))]].forEach(([n, a]) => {
-  if(racha(a) <= 3) ok("ejercicio " + n + ": los tiempos se alternan (racha maxima " + racha(a) + ")");
+  if(racha(a) <= 3) ok("ejercicio " + n + ": no vienen en bloque (racha maxima " + racha(a) + ")");
   else bad("ejercicio " + n + ": " + racha(a) + " items seguidos con el mismo tiempo: se adivina por el orden");
+  if(alternancia(a) <= 4) ok("ejercicio " + n + ": tampoco es una alternancia perfecta (tramo maximo " + alternancia(a) + ")");
+  else bad("ejercicio " + n + ": los tiempos alternan " + alternancia(a) + " veces seguidas (A B A B...): se adivina");
 });
 
 console.log("\n== 8. la respuesta correcta no cae siempre en el mismo boton ==");

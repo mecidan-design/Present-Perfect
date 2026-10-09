@@ -1085,9 +1085,12 @@ function numeroDe(caja){
 function loQueEscribio(cont, n, tarjeta){
   var partes = [], i;
   /* lo que quedo marcado en rojo dentro del item */
-  var malos = cont ? cont.querySelectorAll("input.no, select.no, .schip.no") : [];
+  var malos = cont ? cont.querySelectorAll("input.no, select.no, .schip.no, .pickbtn.bad") : [];
   for(i = 0; i < malos.length; i++){
-    var v = malos[i].value !== undefined ? malos[i].value : texto(malos[i]);
+    /* un boton de opcion (el tiempo elegido en el paso 1) tiene .value
+       pero esta vacio: lo que importa es lo que dice el boton */
+    var esOpcion = malos[i].tagName === "BUTTON" && malos[i].classList.contains("pickbtn");
+    var v = esOpcion ? texto(malos[i]) : (malos[i].value !== undefined ? malos[i].value : texto(malos[i]));
     partes.push(String(v).trim() || "-");
   }
   if(partes.length) return partes.join(" + ");

@@ -32,3 +32,18 @@ a.btnlink.alt{background:var(--parch)}
    "PRESENT PERFECT" en letra grande no entra en 375 px de ancho. */
 #warm .bigopt{font-size:clamp(1rem,4.6vw,1.3rem);padding:14px clamp(14px,4vw,34px)}
 #warm .twobtn{gap:12px}
+
+/* ---------- los ejercicios de dos pasos (IV y V) ---------- */
+.twrow{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:9px}
+.twlab{
+  font-family:var(--head);font-weight:700;font-size:.74rem;letter-spacing:1.4px;text-transform:uppercase;
+  border:2px solid #2b1c07;border-radius:999px;padding:2px 12px;background:#a8e4ec;
+  min-width:8.4rem;text-align:center;
+}
+.twrow input.w-l{flex:1 1 260px;width:auto;min-width:0}
+.twrow .optgroup{margin:0;vertical-align:baseline}
+
+/* ---------- las tarjetas inclinadas no pueden mover la pagina de costado ----------
+   Cada tarjeta gira unas decimas de grado, y en una tarjeta muy alta (la de los
+   ejercicios de dos pasos) la esquina se corre unos pixeles hacia afuera. */
+body{overflow-x:hidden}
