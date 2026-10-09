@@ -36,6 +36,7 @@ Dos detalles que parecen caprichos y no lo son:
 |---|---|
 | `build.py` | las siete puertas + el hub `seven-gates.html` |
 | `build_trails.py` | `trails-of-for-and-since.html` (Stop II) |
+| `build_bridge.py` | `bridge-of-then-and-now.html` (Stop VI): un calentamiento con reloj y cinco ejercicios de past simple vs present perfect |
 | `build_sealed.py` | `citadel-of-five-doors.html` (Stop VI, los cinco juegos) |
 | `build_site.py` | histórico: renombró las páginas viejas a las URLs temáticas. **De un solo uso**, ya no corre |
 | `patch_informe.py` | inyecta la tarjeta del informe en las catorce páginas |
@@ -73,6 +74,7 @@ node verificar-trails.js    "../trails-of-for-and-since.html"
 node verificar-plus.js      "../market-of-just-already-and-yet.html"
 node verificar-speedrun.js  "../vault-of-irregular-verbs.html"
 node verificar-sealed.js    "../citadel-of-five-doors.html"
+node verificar-bridge.js    "../bridge-of-then-and-now.html"
 node verificar-minitests.js "../gate-of-beginnings.html"
 node verificar-azar.js      "../citadel-of-five-doors.html"
 ```

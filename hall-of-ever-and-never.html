@@ -1578,8 +1578,18 @@ function loQueEscribio(cont, n, tarjeta){
           if(sn) etiqueta = etiqueta.slice(texto(sn).length).trim();
           return col ? (col + " " + etiqueta) : "-";
         }
-        var caja2 = padre ? padre.parentNode : null;
-        var ins = caja2 ? caja2.querySelectorAll("input.no, .pickbtn.bad") : [];
+        /* Texto corrido con huecos: el input es el hermano que sigue al
+           numerito. Sin esto se leian TODOS los inputs en rojo del texto y
+           cada renglon del informe mostraba los errores de los demas. */
+        var sig = marcas[i].nextElementSibling;
+        if(sig && sig.tagName === "INPUT"){
+          return String(sig.value || "").trim() || "-";
+        }
+        /* Varios huecos en una misma linea de conversacion: se lee SOLO el
+           grupo de opciones de este numero, no toda la linea. */
+        var ambito = (padre && String(padre.className).indexOf("optgroup") >= 0)
+          ? padre : (padre ? padre.parentNode : null);
+        var ins = ambito ? ambito.querySelectorAll("input.no, .pickbtn.bad") : [];
         if(ins.length){
           var out = [];
           for(var k = 0; k < ins.length; k++){

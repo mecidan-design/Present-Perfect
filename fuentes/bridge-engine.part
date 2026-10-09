@@ -1,0 +1,127 @@
+
+/* ============================================================
+   DONDE CAE LA RESPUESTA CORRECTA
+   Las opciones estan escritas a mano y la correcta cae siempre en el
+   mismo boton. Aca se sortean una vez por sesion y se recalcula el indice,
+   asi el alumno lee los dos tiempos en vez de aprenderse el lugar.
+   (El ejemplo del numero 0 no se mueve: es el que se muestra resuelto.)
+   ============================================================ */
+function barajarOpciones(lista){
+  var i, j, k, t;
+  for(i = 0; i < lista.length; i++){
+    var d = lista[i];
+    if(!d || !d.options || d.options.length < 2) continue;
+    var buena = d.options[d.correct];
+    var o = d.options.slice();
+    for(j = o.length - 1; j > 0; j--){
+      k = Math.floor(Math.random() * (j + 1));
+      t = o[j]; o[j] = o[k]; o[k] = t;
+    }
+    d.options = o;
+    d.correct = o.indexOf(buena);
+  }
+}
+(function(){
+  for(var i = 0; i < DATA.trials.length; i++){
+    if(DATA.trials[i].type === "choice") barajarOpciones(DATA.trials[i].items);
+  }
+})();
+
+/* ============================================================
+   EL CALENTAMIENTO: THE RIVER RUSH
+   Una palabra de tiempo, dos botones, un reloj. Es el mismo patron de las
+   dos llaves de la ciudadela (una carta y dos opciones fijas) con el reloj
+   de la clepsidra. NO es un ejercicio: no tiene medalla, no entra en el
+   informe y no se puede perder.
+   Las explicaciones salen como .flash y no como .exp a proposito: el modulo
+   de entrega lee los .exp.wrong y el calentamiento no tiene que aparecer
+   en lo que le llega a la docente.
+   ============================================================ */
+(function(){
+  var W = DATA.warmup;
+  var box = document.getElementById("wBox");
+  var clockEl = document.getElementById("wClock");
+  var barEl = document.getElementById("wBar");
+  var scoreEl = document.getElementById("wScore");
+  var streakEl = document.getElementById("wStreak");
+  var startBtn = document.getElementById("wStart");
+  var left = W.seconds, timer = null, pool = [], right = 0, streak = 0, best = 0, running = false;
+  var last = null;   /* la explicacion de la carta anterior, que se ve debajo de la nueva */
+
+  function mezclar(a){
+    var i, j, t;
+    for(i = a.length - 1; i > 0; i--){ j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function etiqueta(kind){ return kind === "past" ? "past simple" : "present perfect"; }
+
+  function paintClock(){
+    clockEl.textContent = Math.ceil(left);
+    clockEl.className = left <= 10 ? "clock low" : "clock";
+    barEl.style.width = Math.max(0, (left / W.seconds) * 100) + "%";
+  }
+
+  function nextCard(){
+    if(!running) return;
+    if(!pool.length) pool = mezclar(W.cards.slice());
+    var d = pool.pop();
+    box.innerHTML = "";
+    box.appendChild(el("p", "keyhint", "Which tense goes with this time word?"));
+    box.appendChild(el("div", "timeword", d.word));
+    var row = el("div", "twobtn");
+    [["past", "PAST SIMPLE"], ["perfect", "PRESENT PERFECT"]].forEach(function(par){
+      var b = el("button", "bigopt", par[1]);
+      b.type = "button";
+      b.addEventListener("click", function(){
+        if(!running) return;
+        var ok = (par[0] === d.answer);
+        if(ok){ right++; streak++; if(streak > best) best = streak; }
+        else { streak = 0; left = Math.max(0, left - W.penalty); paintClock(); }
+        scoreEl.textContent = right + " correct";
+        streakEl.textContent = "streak " + streak;
+        last = { ok: ok, text: (ok ? "Yes. " : "No. ") + "“" + d.word + "” goes with the " +
+                 etiqueta(d.answer) + ". " + d.why + "  " + d.tip };
+        nextCard();
+      });
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+    if(last) box.appendChild(el("p", "flash" + (last.ok ? "" : " no"), last.text));
+  }
+
+  function stop(){
+    running = false;
+    if(timer){ clearInterval(timer); timer = null; }
+    box.innerHTML = "";
+    var f = el("div", "final");
+    f.appendChild(el("div", "msg", "Time is up."));
+    f.appendChild(el("div", "big", right));
+    f.appendChild(el("div", "msg", "correct answers  ·  longest streak " + best));
+    box.appendChild(f);
+    box.appendChild(el("p", "keyhint",
+      right >= 12 ? "You are warm. The bridge is waiting just below."
+                  : "Play again if you want a little more practice, or cross the bridge: the five stones are just below."));
+    startBtn.disabled = false;
+    startBtn.textContent = "Play again";
+  }
+
+  startBtn.addEventListener("click", function(){
+    running = true;
+    left = W.seconds; right = 0; streak = 0; best = 0; last = null;
+    pool = mezclar(W.cards.slice());
+    scoreEl.textContent = "0 correct";
+    streakEl.textContent = "streak 0";
+    startBtn.disabled = true;
+    startBtn.textContent = "Running";
+    paintClock();
+    nextCard();
+    timer = setInterval(function(){
+      left -= 0.1;
+      if(left <= 0){ left = 0; paintClock(); stop(); return; }
+      paintClock();
+    }, 100);
+  });
+
+  box.appendChild(el("p", "gq", "Press the button and the first time word appears. A wrong answer costs you " + W.penalty + " seconds."));
+  paintClock();
+})();

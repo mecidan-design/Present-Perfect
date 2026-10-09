@@ -349,7 +349,7 @@ a.enter:active{transform:translate(5px,5px);box-shadow:0 0 0 #2b1c07}
   <div class="hero">
     <span class="chapter">Prepare Second Edition Level 3 &middot; Units 13 and 14</span>
     <h1 class="big">Present Perfect Quest</h1>
-    <p>Four stops, one grammar: <b>have</b> or <b>has</b> plus the past participle. Start with the rules, cross the hall and the market, open the seven gates, train the irregular verbs in the vault, and break the five seals of the last door.</p>
+    <p>Seven stops, one grammar: <b>have</b> or <b>has</b> plus the past participle. Start with the rules in the hall, follow the trails and cross the market, train the irregular verbs in the vault, open the seven gates, cross the bridge between then and now, and open the five doors of the citadel to find the treasure.</p>
     <div class="verbline">ever &middot; never &middot; just &middot; already &middot; yet</div>
   </div>
 
@@ -400,7 +400,7 @@ a.enter:active{transform:translate(5px,5px);box-shadow:0 0 0 #2b1c07}
          asi que no hay que tocar nada de CSS.
 
          <section class="stop">
-           <span class="num">Stop VII</span>
+           <span class="num">Stop VIII</span>
            <h2>Title of the new page</h2>
            <p>Two or three lines telling the student what this stop trains.</p>
            <div class="what"><span>What it trains</span><span>Kind of activity</span><span>How many</span></div>
@@ -421,6 +421,14 @@ a.enter:active{transform:translate(5px,5px);box-shadow:0 0 0 #2b1c07}
 
     <section class="stop">
       <span class="num">Stop VI</span>
+      <h2>The Bridge of Then and Now</h2>
+      <p>Warm up with a race against the river, then cross five stones that get harder every time. Read a postcard, choose between the past simple and the present perfect, and write your own statements, negatives and questions.</p>
+      <div class="what"><span>Past simple vs present perfect</span><span>Warm-up game</span><span>5 trials</span></div>
+      <a class="enter" href="bridge-of-then-and-now.html">Enter</a>
+    </section>
+
+    <section class="stop">
+      <span class="num">Stop VII</span>
       <h2>The Citadel of Five Doors</h2>
       <p>Hero, the quest ends here, and a treasure is waiting behind five closed doors. Behind every door there is a game: hunt the wrong word, choose between for and since, guess the third form, beat the gatekeeper at his grid and race the hourglass. Every door you open gives you one digit of the code, and the code opens the treasure.</p>
       <div class="what"><span>5 games</span><span>ever, never, for, since</span><span>One treasure</span></div>
@@ -428,7 +436,7 @@ a.enter:active{transform:translate(5px,5px);box-shadow:0 0 0 #2b1c07}
     </section>
 
     <section class="stop locked">
-      <span class="num">Stop VII</span>
+      <span class="num">Stop VIII</span>
       <h2>The Next Door</h2>
       <p>This door is still closed. More trials of the present perfect are being written, and they will appear here as soon as they are ready.</p>
       <div class="what"><span>Coming soon</span></div>
@@ -632,8 +640,18 @@ function loQueEscribio(cont, n, tarjeta){
           if(sn) etiqueta = etiqueta.slice(texto(sn).length).trim();
           return col ? (col + " " + etiqueta) : "-";
         }
-        var caja2 = padre ? padre.parentNode : null;
-        var ins = caja2 ? caja2.querySelectorAll("input.no, .pickbtn.bad") : [];
+        /* Texto corrido con huecos: el input es el hermano que sigue al
+           numerito. Sin esto se leian TODOS los inputs en rojo del texto y
+           cada renglon del informe mostraba los errores de los demas. */
+        var sig = marcas[i].nextElementSibling;
+        if(sig && sig.tagName === "INPUT"){
+          return String(sig.value || "").trim() || "-";
+        }
+        /* Varios huecos en una misma linea de conversacion: se lee SOLO el
+           grupo de opciones de este numero, no toda la linea. */
+        var ambito = (padre && String(padre.className).indexOf("optgroup") >= 0)
+          ? padre : (padre ? padre.parentNode : null);
+        var ins = ambito ? ambito.querySelectorAll("input.no, .pickbtn.bad") : [];
         if(ins.length){
           var out = [];
           for(var k = 0; k < ins.length; k++){

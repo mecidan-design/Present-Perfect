@@ -1,0 +1,422 @@
+<script id="data-block">
+/* ============================================================
+   SOLO CONTENIDO. Ni una referencia al DOM en este bloque.
+   ============================================================
+   PAST SIMPLE vs PRESENT PERFECT - el puente entre los dos tiempos.
+
+   Un calentamiento y cinco ejercicios, con la dificultad escalonada:
+     I   leer un texto y poner el verbo en el tiempo correcto   (cloze)
+     II  elegir el tiempo, con la palabra de tiempo en la misma oracion
+     III elegir el tiempo, en una conversacion: la pista esta en las
+         lineas de alrededor y en las palabras de pregunta
+     IV  escribir la oracion entera (+) (-) (?), con la palabra de tiempo
+     V   escribir la oracion entera (+) (-) (?), sin palabra de tiempo:
+         la pista esta en la otra linea
+
+   VERBOS: solo los que ya estan en la Quest (la tabla de los 83 verbos
+   irregulares y los regulares de las demas paradas). Ningun verbo nuevo
+   aparece en pasado ni en participio. El verificador lo comprueba.
+
+   Cada item lleva "mal": respuestas incorrectas TIPICAS que el corrector
+   tiene que rechazar. No se muestran: sirven para que verificar-bridge.js
+   pruebe que el corrector no es demasiado generoso.
+   ============================================================ */
+var DATA = {
+
+meta: {
+  chapter: "Present Perfect Quest · Stop VI",
+  title: "The Bridge of Then and Now",
+  sub: "Two banks, one river. On the bank of THEN everything is finished: yesterday, last year, two days ago. On the bank of NOW the story still reaches today: ever, never, already, since. Warm up on the river, then cross the bridge. It has five stones, and every stone is harder than the last.",
+  verbs: "past simple &middot; present perfect &middot; finished time or until now"
+},
+
+/* ---------- el calentamiento ---------- */
+warmup: {
+  seconds: 60,
+  penalty: 2,
+  cards: [
+    { word: "yesterday", answer: "past",
+      why: "Yesterday is over: it is a finished time.",
+      tip: "yesterday, last night, last week: all of them are finished." },
+    { word: "ever", answer: "perfect",
+      why: "Ever asks about your whole life, from the day you were born until now.",
+      tip: "Have you ever...? is a present perfect question." },
+    { word: "two days ago", answer: "past",
+      why: "Ago counts back to a finished moment.",
+      tip: "ago always goes with the past simple." },
+    { word: "already", answer: "perfect",
+      why: "Already says that something is done, and it matters now.",
+      tip: "have or has + already + the past participle." },
+    { word: "last summer", answer: "past",
+      why: "Last summer is over. The time is finished.",
+      tip: "last + a time is a finished time." },
+    { word: "never", answer: "perfect",
+      why: "Never means not one time in your life, until now.",
+      tip: "I have never + the past participle." },
+    { word: "in 2019", answer: "past",
+      why: "2019 is a finished year: a moment in the past.",
+      tip: "Compare: since 2019 is present perfect." },
+    { word: "yet", answer: "perfect",
+      why: "Yet asks or says if something is done by now.",
+      tip: "yet goes at the end: Have you finished yet?" },
+    { word: "when I was six", answer: "past",
+      why: "When I was six is a finished time in your life.",
+      tip: "Compare: since I was six is present perfect." },
+    { word: "just", answer: "perfect",
+      why: "Just says that it is very recent, and it matters now.",
+      tip: "has just + the past participle." },
+    { word: "ten minutes ago", answer: "past",
+      why: "Ago again: it points to a finished moment.",
+      tip: "two days ago, ten minutes ago: past simple." },
+    { word: "since Monday", answer: "perfect",
+      why: "Since + a point in time means from that moment until today.",
+      tip: "since + a point in time. The action is still going." },
+    { word: "last Friday", answer: "past",
+      why: "Last Friday is already over. It is finished.",
+      tip: "last Friday, last year, last night: past simple." },
+    { word: "so far", answer: "perfect",
+      why: "So far means until now.",
+      tip: "so far, until now, up to today: present perfect." },
+    { word: "on Saturday morning", answer: "past",
+      why: "A morning that is already over is a finished time.",
+      tip: "on + a day that is over: past simple." },
+    { word: "all my life", answer: "perfect",
+      why: "All my life means from the day you were born until now.",
+      tip: "your whole life up to today: present perfect." },
+    { word: "in July", answer: "past",
+      why: "July is a finished month in the story.",
+      tip: "Compare: since July is present perfect." },
+    { word: "since I was six", answer: "perfect",
+      why: "Since + the first moment: it still goes on today.",
+      tip: "Compare: when I was six is past simple." },
+    { word: "at five o'clock yesterday", answer: "past",
+      why: "Yesterday makes it a finished time, even with the hour.",
+      tip: "an exact moment in the past asks for the past simple." },
+    { word: "ever since", answer: "perfect",
+      why: "Ever since means from that moment until today.",
+      tip: "ever since + a moment: it never stopped." }
+  ]
+},
+
+trials: [
+
+/* ============================================================
+   I - el texto: poner el verbo en el tiempo correcto
+   ============================================================ */
+{
+  key: "b1", icon: "scroll",
+  medal: "Postcard",
+  title: "The Traveller's Postcard",
+  sub: "Read Mia's postcard. Put the verb in brackets into the correct tense, past simple or present perfect. Number 0 is done for you.",
+  type: "cloze",
+  note: {
+    title: "Two tenses, two kinds of time",
+    lines: [
+      "Past simple -> a finished time, and we say when it was: yesterday, last week, two days ago, in 2019. I went to Chile in 2019.",
+      "Present perfect -> a time that reaches today, and we do not say when: already, yet, just, ever, never, so far, since. I have never been to Chile."
+    ],
+    warning: "Once a story is in a finished time, the next sentences stay in the past simple too."
+  },
+  text: "Dear Gran,\n\nGreetings from the mountains! We {0} (arrive) here two days ago and we like it a lot. Dad {1} (buy) the postcards already, and I {2} (write) four of them so far.\n\nYesterday we {3} (go) up the mountain on a cable car, and I {4} (take) lots of photos on the way up. I {5} (never / be) so high in my life! But at the top I {6} (lose) my camera. A kind man {7} (find) it ten minutes later.\n\nMum {8} (just / decide) to sleep here one more night. We {9} (not / eat) lunch yet, so I am very hungry!\n\nSee you soon,\nMia",
+  example: { n: 0, gap: "arrived" },
+  items: [
+    { n: 1, verb: "buy", answers: ["has bought", "'s bought"], solution: "has bought",
+      mal: ["bought", "have bought", "did buy"],
+      why: "Already says that the postcards are bought now, and nobody says when. That is the present perfect. Dad is one person, so it is has + bought.",
+      tip: "already goes with have or has and the past participle." },
+    { n: 2, verb: "write", answers: ["have written", "'ve written"], solution: "have written",
+      mal: ["wrote", "has written", "write"],
+      why: "So far means until now: it goes up to today, so it is the present perfect. The subject is I, so it is have + written.",
+      tip: "so far, already, yet, never: they are all present perfect clues." },
+    { n: 3, verb: "go", answers: ["went"], solution: "went",
+      mal: ["have gone", "goes", "has went"],
+      why: "Yesterday is a finished time, so the verb goes in the past simple. Go is irregular: go - went - gone.",
+      tip: "went is the past simple. gone belongs to the present perfect." },
+    { n: 4, verb: "take", answers: ["took"], solution: "took",
+      mal: ["have taken", "taked", "has taken"],
+      why: "The story is still about yesterday, so the sentence keeps the past simple. Take is irregular: take - took - taken.",
+      tip: "Once a story is in a finished time, the next sentences stay in the past simple." },
+    { n: 5, verb: "be", answers: ["have never been", "'ve never been"], solution: "have never been",
+      mal: ["never was", "was never", "have never be"],
+      why: "Never ... in my life means until now, so we need the present perfect, even in the middle of a story about yesterday. Be is irregular: be - was - been.",
+      tip: "in my life, never, ever: your whole life up to today." },
+    { n: 6, verb: "lose", answers: ["lost"], solution: "lost",
+      mal: ["have lost", "losed", "lose"],
+      why: "Back to yesterday's story: at the top is a finished moment, so past simple. Lose is irregular: lose - lost - lost.",
+      tip: "A story in the past simple tells things one after the other: went, took, lost, found." },
+    { n: 7, verb: "find", answers: ["found"], solution: "found",
+      mal: ["has found", "finded", "find"],
+      why: "Ten minutes later is a finished moment in yesterday's story: past simple. Find is irregular: find - found - found.",
+      tip: "later, ago and yesterday never go with have or has." },
+    { n: 8, verb: "decide", answers: ["has just decided", "'s just decided"], solution: "has just decided",
+      mal: ["decided", "has just decide", "have just decided"],
+      why: "Just says that it is very recent, and it matters now: present perfect. Mum is one person, so it is has + decided.",
+      tip: "has just + the past participle. Decide is regular: decided." },
+    { n: 9, verb: "eat", answers: ["haven't eaten", "have not eaten"], solution: "haven't eaten",
+      mal: ["didn't eat", "hasn't eaten", "haven't ate"],
+      why: "Yet is a present perfect clue: it is about now. We have not eaten lunch up to now. Eat is irregular: eat - ate - eaten.",
+      tip: "In the negative, yet goes at the end: haven't eaten lunch yet." }
+  ]
+},
+
+/* ============================================================
+   II - elegir el tiempo, con la palabra de tiempo a la vista
+   ============================================================ */
+{
+  key: "b2", icon: "shield",
+  medal: "Time Words",
+  title: "Spot the Time Word",
+  sub: "Choose the correct tense. Look at the time word in each sentence: it tells you which tense you need. Number 0 is done for you.",
+  type: "choice",
+  note: {
+    title: "The time word is the clue",
+    lines: [
+      "yesterday, last night, two days ago, in 2021 -> past simple. The time is finished.",
+      "already, yet, so far, since 2022 -> present perfect. The time reaches today."
+    ],
+    warning: "since 2022 is a point in time that goes on until today. in 2021 is a finished year. They take different tenses."
+  },
+  lines: [
+    { text: "I {0} to the cinema last night." },
+    { text: "She {1} her homework already." },
+    { text: "We {2} in the sea two days ago." },
+    { text: "Tom {3} in this school since 2022." },
+    { text: "My parents {4} that film last weekend." },
+    { text: "{5} your homework yet?" },
+    { text: "My sister {6} three books so far." },
+    { text: "We {7} lunch an hour ago." },
+    { text: "He {8} his arm in 2021." }
+  ],
+  example: { n: 0, options: ["went", "have been"], correct: 0 },
+  items: [
+    { n: 1, options: ["did", "has done"], correct: 1,
+      why: "Already is a present perfect clue: the homework is done, and it matters now. Do is irregular: do - did - done.",
+      tip: "has done: the second word is the participle, not did." },
+    { n: 2, options: ["swam", "have swum"], correct: 0,
+      why: "Ago points to a finished moment, so the verb goes in the past simple. Swim is irregular: swim - swam - swum.",
+      tip: "ago never goes with the present perfect." },
+    { n: 3, options: ["was", "has been"], correct: 1,
+      why: "Since + a point in time means from then until now: present perfect. Tom is one person, so it is has + been.",
+      tip: "since 2022 is present perfect, but in 2022 is past simple." },
+    { n: 4, options: ["saw", "have seen"], correct: 0,
+      why: "Last weekend is over: it is a finished time, so past simple. See is irregular: see - saw - seen.",
+      tip: "last + week, weekend, year: a finished time." },
+    { n: 5, options: ["Did you finish", "Have you finished"], correct: 1,
+      why: "Yet asks if something is done by now: that is the present perfect. Finish is regular: finished.",
+      tip: "Have you finished yet? Yet goes at the end." },
+    { n: 6, options: ["read", "has read"], correct: 1,
+      why: "So far means until now: present perfect. My sister is one person, so it is has + read.",
+      tip: "read - read - read is written the same in the three forms, but the past forms sound like red." },
+    { n: 7, options: ["ate", "have eaten"], correct: 0,
+      why: "An hour ago is a finished moment: past simple. Eat is irregular: eat - ate - eaten.",
+      tip: "ate is the past simple. eaten goes after have or has." },
+    { n: 8, options: ["broke", "has broken"], correct: 0,
+      why: "2021 is a finished year, so the past simple. Break is irregular: break - broke - broken.",
+      tip: "in 2021 is past simple, but since 2021 is present perfect." }
+  ]
+},
+
+/* ============================================================
+   III - elegir el tiempo, en una conversacion
+   ============================================================ */
+{
+  key: "b3", icon: "bolt",
+  medal: "Conversation",
+  title: "The Market Conversation",
+  sub: "Complete the conversation. This time the clue is not always in the same sentence: read the lines around the gap too. Number 0 is done for you.",
+  type: "choice",
+  note: {
+    title: "Questions are clues too",
+    lines: [
+      "Have you ever...? -> present perfect. It asks about your whole life.",
+      "What? Where? When? about a trip that is over -> past simple. It asks for the details of a finished time.",
+      "ever since, since, yet -> present perfect. The time reaches today."
+    ],
+    warning: "Once the conversation is about a finished trip, the next lines stay in the past simple."
+  },
+  lines: [
+    { who: "Nora", text: "Hi, Leo! {0} to this market?" },
+    { who: "Leo",  text: "Yes, I {1}. I {2} here with my dad last summer." },
+    { who: "Nora", text: "{3}?" },
+    { who: "Leo",  text: "I {4} a hat, and I {5} it ever since!" },
+    { who: "Nora", text: "Cool! I {6} anything yet, but Tom {7} here since ten o'clock." },
+    { who: "Leo",  text: "Try the baker. Oh no, he {8} the last cake ten minutes ago!" }
+  ],
+  example: { n: 0, options: ["Did you ever go", "Have you ever been"], correct: 1 },
+  items: [
+    { n: 1, options: ["have", "did"], correct: 0,
+      why: "Nora's question starts with Have you ever, so the short answer uses have.",
+      tip: "The short answer repeats the helper of the question: Have you...? - Yes, I have." },
+    { n: 2, options: ["came", "have come"], correct: 0,
+      why: "Last summer is a finished time, so the details of the trip go in the past simple. Come is irregular: come - came - come.",
+      tip: "After Yes, I have, the details come in the past simple." },
+    { n: 3, options: ["What did you buy there", "What have you bought there"], correct: 0,
+      why: "Nora asks about last summer, a finished time, so she uses did and the base verb.",
+      tip: "What, where and who with, about a trip that is over: past simple." },
+    { n: 4, options: ["bought", "have bought"], correct: 0,
+      why: "It is still the trip of last summer: past simple. Buy is irregular: buy - bought - bought.",
+      tip: "The conversation keeps the same tense: What did you buy? - I bought a hat." },
+    { n: 5, options: ["wore", "have worn"], correct: 1,
+      why: "Ever since means from that moment until today: present perfect. Wear is irregular: wear - wore - worn.",
+      tip: "ever since, since, so far: until today." },
+    { n: 6, options: ["didn't buy", "haven't bought"], correct: 1,
+      why: "Yet is a present perfect clue: Nora is talking about today, up to now. Buy is irregular: buy - bought - bought.",
+      tip: "I haven't bought anything yet." },
+    { n: 7, options: ["was", "has been"], correct: 1,
+      why: "Since ten o'clock means from then until now: present perfect. Tom is one person, so it is has + been.",
+      tip: "since + a moment: has been, not was." },
+    { n: 8, options: ["sold", "has sold"], correct: 0,
+      why: "Ten minutes ago is a finished moment: past simple. Sell is irregular: sell - sold - sold.",
+      tip: "ten minutes ago, two days ago: always past simple." }
+  ]
+},
+
+/* ============================================================
+   IV - escribir la oracion entera, con la palabra de tiempo
+   ============================================================ */
+{
+  key: "b4", icon: "sword",
+  medal: "Write It Right",
+  title: "Write It Right",
+  sub: "Write the whole sentence. The time word tells you the tense: finished time or until now. (+) is a statement, (-) is a negative and (?) is a question. Number 0 is done for you.",
+  type: "write",
+  note: {
+    title: "Six ways to write it",
+    lines: [
+      "Past simple (+) -> subject + the past form. She lost her keys.",
+      "Past simple (-) -> subject + didn't + the base verb. She didn't lose her keys.",
+      "Past simple (?) -> Did + subject + the base verb? Did she lose her keys?",
+      "Present perfect (+) -> subject + have or has + the participle. She has lost her keys.",
+      "Present perfect (-) -> subject + haven't or hasn't + the participle. She hasn't lost her keys.",
+      "Present perfect (?) -> Have or Has + subject + the participle? Has she lost her keys?"
+    ],
+    warning: "Look at the time word first. Choose the tense. Only then write."
+  },
+  example: { n: 0, prompt: "I / visit / my grandma / last Sunday (+)", gap: "I visited my grandma last Sunday." },
+  items: [
+    { n: 1, prompt: "we / finish / the project / already (+)",
+      answers: ["we have already finished the project", "we have finished the project already",
+                "we've already finished the project", "we've finished the project already"],
+      solution: "We have already finished the project.",
+      mal: ["we finished the project already", "we finished the project", "we have already finish the project", "we has already finished the project"],
+      why: "Already is a present perfect clue, and it is a statement: have + the participle. We is plural, so have. Finish is regular: finished.",
+      tip: "already goes between have and the participle, or at the end." },
+    { n: 2, prompt: "my brother / not / see / that film / last weekend (-)",
+      answers: ["my brother didn't see that film last weekend", "my brother did not see that film last weekend"],
+      solution: "My brother didn't see that film last weekend.",
+      mal: ["my brother didn't saw that film last weekend", "my brother hasn't seen that film last weekend", "my brother not saw that film last weekend"],
+      why: "Last weekend is a finished time, and the sentence is negative: didn't + the base verb. See does not change after didn't.",
+      tip: "After didn't the verb goes back to the base form: didn't see, not didn't saw." },
+    { n: 3, prompt: "you / ever / ride / a horse (?)",
+      answers: ["have you ever ridden a horse"],
+      solution: "Have you ever ridden a horse?",
+      mal: ["did you ever ride a horse", "have you ever rode a horse", "you have ever ridden a horse"],
+      why: "Ever is a present perfect clue, and it is a question: Have + you + ever + the participle. Ride is irregular: ride - rode - ridden.",
+      tip: "In a question the helper goes first, and ever comes after the person." },
+    { n: 4, prompt: "she / lose / her keys / yesterday (+)",
+      answers: ["she lost her keys yesterday"],
+      solution: "She lost her keys yesterday.",
+      mal: ["she has lost her keys yesterday", "she lose her keys yesterday", "she losed her keys yesterday"],
+      why: "Yesterday is a finished time, so the past simple. Lose is irregular: lose - lost - lost.",
+      tip: "Never use have or has with yesterday." },
+    { n: 5, prompt: "they / not / win / a match / yet (-)",
+      answers: ["they haven't won a match yet", "they have not won a match yet"],
+      solution: "They haven't won a match yet.",
+      mal: ["they didn't win a match yet", "they haven't win a match yet", "they hasn't won a match yet"],
+      why: "Yet is a present perfect clue, and the sentence is negative: haven't + the participle. Win is irregular: win - won - won.",
+      tip: "yet goes at the end of a negative sentence." },
+    { n: 6, prompt: "you / meet / Tom / last week (?)",
+      answers: ["did you meet tom last week"],
+      solution: "Did you meet Tom last week?",
+      mal: ["have you met tom last week", "did you met tom last week", "you did meet tom last week"],
+      why: "Last week is a finished time, and the sentence is a question: Did + you + the base verb. Meet is irregular: meet - met - met.",
+      tip: "After Did the verb goes back to the base form: Did you meet, not Did you met." }
+  ]
+},
+
+/* ============================================================
+   V - escribir la oracion entera, SIN palabra de tiempo
+   ============================================================ */
+{
+  key: "b5", icon: "crown",
+  medal: "Riddles",
+  title: "The Troll's Riddles",
+  sub: "The troll under the bridge asks the hardest ones. Read the other line first: it is your clue. Then write the whole sentence or question. Sometimes the words to write do not have a time word at all. Number 0 is done for you.",
+  type: "write",
+  note: {
+    title: "One rule for the last stone",
+    lines: [
+      "The other line is the clue -> A finished time (yesterday, last night, in 2020) asks for the past simple. Until now (how long, ever, never) asks for the present perfect. Sometimes the answer changes tense: a question in the present perfect can get an answer in the past simple."
+    ]
+  },
+  example: { n: 0,
+    prompt: "Mia asks: “What did you do yesterday?”\nYou answer (+): I / visit / my aunt",
+    gap: "I visited my aunt." },
+  items: [
+    { n: 1,
+      prompt: "Ben asks: “Have you ever been to a zoo?”\nYou answer (+): I / visit / one / last summer",
+      answers: ["i visited one last summer", "yes i visited one last summer",
+                "i visited a zoo last summer", "yes i visited a zoo last summer"],
+      solution: "I visited one last summer.",
+      mal: ["i have visited one last summer", "i visit one last summer", "i visited one since last summer"],
+      why: "Ben's question is present perfect, because it asks about your whole life. But your answer gives a finished time, last summer, so it changes to the past simple.",
+      tip: "A present perfect question often gets a past simple answer: the details are in a finished time." },
+    { n: 2,
+      prompt: "Mia asks: “Did you see Anna at the party last night?”\nYou answer (-): I / not / see / her",
+      answers: ["i didn't see her", "i did not see her", "no i didn't see her", "no i did not see her",
+                "i didn't see her last night", "i did not see her last night",
+                "no i didn't see her last night", "no i did not see her last night"],
+      solution: "I didn't see her.",
+      mal: ["i haven't seen her", "i didn't saw her", "i not see her"],
+      why: "Mia asks about last night, a finished time, so the answer is in the past simple: didn't + the base verb.",
+      tip: "Answer in the same tense as the question." },
+    { n: 3,
+      prompt: "Sara says: “Leo has lived here for six years.”\nYou ask Sara (?): how long / Leo / live / here",
+      answers: ["how long has leo lived here"],
+      solution: "How long has Leo lived here?",
+      mal: ["how long did leo live here", "how long leo has lived here", "how long has leo live here"],
+      why: "How long asks for a length of time that reaches today, so the question is in the present perfect: How long + has + Leo + the participle.",
+      tip: "How long...? goes with the present perfect and for or since." },
+    { n: 4,
+      prompt: "Tom asks: “How long have you had your dog?”\nYou answer (+): I / have / it / since last year",
+      answers: ["i have had it since last year", "i've had it since last year"],
+      solution: "I have had it since last year.",
+      mal: ["i had it since last year", "i have it since last year", "i has had it since last year"],
+      why: "Tom's question is present perfect, so the answer is present perfect too. The verb is have, so the participle is had: have + had.",
+      tip: "have + had looks strange but it is right: the first word is the helper, the second one is the verb." },
+    { n: 5,
+      prompt: "Mia asks: “Has your sister ever swum in the sea?”\nYou answer (-): she / never / swim / in the sea",
+      answers: ["she has never swum in the sea", "she's never swum in the sea",
+                "no she has never swum in the sea", "no she's never swum in the sea"],
+      solution: "She has never swum in the sea.",
+      mal: ["she never swam in the sea", "she hasn't never swum in the sea", "she has never swam in the sea"],
+      why: "The question is present perfect, because ever means your whole life. Never makes the answer negative: has never + the participle. Swim is irregular: swim - swam - swum.",
+      tip: "never is already negative, so the verb stays positive: has never swum, not hasn't never swum." },
+    { n: 6,
+      prompt: "Leo says: “I met Anna in 2020.”\nYou ask Sara (?): when / Leo / meet / Anna",
+      answers: ["when did leo meet anna"],
+      solution: "When did Leo meet Anna?",
+      mal: ["when has leo met anna", "when did leo met anna", "when leo met anna"],
+      why: "Leo says in 2020: a finished time, so the question is in the past simple: When + did + Leo + the base verb.",
+      tip: "when asks for a finished moment: it never goes with have or has." }
+  ]
+}
+
+],
+
+/* ---------- CODEX ---------- */
+codex: [
+  { name: "Regular", pattern: "The past simple and the past participle are the same word, and it ends in -ed.",
+    pairs: [["arrive","arrived"],["decide","decided"],["finish","finished"],["visit","visited"]] },
+  { name: "Irregular", pattern: "Past simple first, past participle second. When they are the same word, you only learn one.",
+    pairs: [["be","was / were · been"],["break","broke · broken"],["buy","bought · bought"],
+            ["come","came · come"],["do","did · done"],["eat","ate · eaten"],
+            ["find","found · found"],["go","went · gone"],["lose","lost · lost"],
+            ["meet","met · met"],["read","read · read"],["ride","rode · ridden"],
+            ["sell","sold · sold"],["see","saw · seen"],["swim","swam · swum"],
+            ["take","took · taken"],["wear","wore · worn"],["win","won · won"],
+            ["write","wrote · written"]] }
+]
+
+};
+</script>

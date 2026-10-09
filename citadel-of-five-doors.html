@@ -484,7 +484,7 @@ a.enter:active{transform:translate(5px,5px);box-shadow:0 0 0 #2b1c07}
 <div class="wrap">
 
   <div class="hero">
-    <span class="chapter">Present Perfect Quest &middot; Stop VI</span>
+    <span class="chapter">Present Perfect Quest &middot; Stop VII</span>
     <h1 class="big">The Citadel of Five Doors</h1>
     <p>Hero, this is the last stop of the quest. Five doors stand between you and the treasure, and behind every door there is a game waiting for you. Win a game, the door opens and one digit of the code is yours. Open the five doors, type the code and take what the citadel has been hiding all this time.</p>
     <div class="verbline">ever &middot; never &middot; for &middot; since &middot; third forms</div>
@@ -590,7 +590,7 @@ a.enter:active{transform:translate(5px,5px);box-shadow:0 0 0 #2b1c07}
 
 <nav class="bottomnav">
   <a class="btnlink" href="index.html">&laquo; Back to Present Perfect Quest</a>
-  <a class="btnlink alt" href="seven-gates.html">&laquo; The Seven Gates</a>
+  <a class="btnlink alt" href="bridge-of-then-and-now.html">&laquo; The Bridge of Then and Now</a>
 </nav>
 
 <footer class="site">Copyright Prof Dan M. Mecikovsky</footer>
@@ -1599,8 +1599,18 @@ function loQueEscribio(cont, n, tarjeta){
           if(sn) etiqueta = etiqueta.slice(texto(sn).length).trim();
           return col ? (col + " " + etiqueta) : "-";
         }
-        var caja2 = padre ? padre.parentNode : null;
-        var ins = caja2 ? caja2.querySelectorAll("input.no, .pickbtn.bad") : [];
+        /* Texto corrido con huecos: el input es el hermano que sigue al
+           numerito. Sin esto se leian TODOS los inputs en rojo del texto y
+           cada renglon del informe mostraba los errores de los demas. */
+        var sig = marcas[i].nextElementSibling;
+        if(sig && sig.tagName === "INPUT"){
+          return String(sig.value || "").trim() || "-";
+        }
+        /* Varios huecos en una misma linea de conversacion: se lee SOLO el
+           grupo de opciones de este numero, no toda la linea. */
+        var ambito = (padre && String(padre.className).indexOf("optgroup") >= 0)
+          ? padre : (padre ? padre.parentNode : null);
+        var ins = ambito ? ambito.querySelectorAll("input.no, .pickbtn.bad") : [];
         if(ins.length){
           var out = [];
           for(var k = 0; k < ins.length; k++){

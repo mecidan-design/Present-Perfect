@@ -1,0 +1,34 @@
+
+/* =========================================================
+   LO PROPIO DE ESTA PARADA: el calentamiento y los textos largos.
+   El resto (tarjetas, medallas, cloze, conversacion, escribir) es el
+   mismo motor y la misma ropa de las demas paradas.
+   ========================================================= */
+
+/* ---------- vuelta al home (igual que en el resto del sitio) ---------- */
+.bottomnav{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:4px 0 32px}
+a.btnlink{
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5em;
+  font-family:var(--head);font-weight:700;font-size:.95rem;letter-spacing:.7px;color:#2b1c07;
+  background:linear-gradient(180deg,var(--gold-lt),var(--gold));
+  border:3px solid #2b1c07;border-radius:999px;padding:10px 24px;
+  box-shadow:5px 5px 0 #2b1c07;transition:transform .07s, box-shadow .07s;
+}
+a.btnlink:hover{filter:brightness(1.07)}
+a.btnlink:active{transform:translate(5px,5px);box-shadow:0 0 0 #2b1c07}
+a.btnlink.alt{background:var(--parch)}
+
+/* ---------- la postal: respeta los parrafos y deja lugar a "haven't eaten" ---------- */
+.clozetext{white-space:pre-line}
+.clozetext input{width:150px}
+
+/* ---------- las consignas de dos lineas del ultimo ejercicio ---------- */
+.prompt span{white-space:pre-line}
+
+/* ---------- las oraciones sueltas del ejercicio II no llevan nombre ---------- */
+.convline .said{flex:1 1 auto}
+
+/* ---------- el calentamiento en un telefono ----------
+   "PRESENT PERFECT" en letra grande no entra en 375 px de ancho. */
+#warm .bigopt{font-size:clamp(1rem,4.6vw,1.3rem);padding:14px clamp(14px,4vw,34px)}
+#warm .twobtn{gap:12px}
