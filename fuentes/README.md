@@ -90,7 +90,7 @@ compara celda por celda contra el HTML.
 
 ## Reglas que no se negocian
 
-1. Toda página termina con `Copyright Prof Dan M. Mecikovsky` en un `<footer>`,
+1. Toda página termina con `Created by Prof. Dan Mecikovsky` → https://mecidan-design.github.io/ en un `<footer>`,
    fuera de las secciones que se ocultan.
 2. El texto del material va **literal**: nunca corregir typos del profesor. Se
    señalan aparte.

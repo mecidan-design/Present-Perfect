@@ -271,7 +271,7 @@ const visible = html
 const es = ["que ","para ","como ","porque","respuesta","pregunta","verbo ","oracion","hacer","alumno","profesor","ejercicio","hoja "];
 const enc = es.filter(w => visible.toLowerCase().includes(w));
 if(enc.length) bad("castellano en el texto visible: " + enc.join(", ")); else ok("todo en ingles para el alumno");
-if(/<footer[^>]*>\s*Copyright Prof Dan M\. Mecikovsky\s*<\/footer>/.test(html)) ok("footer con el copyright");
+if(/<footer[^>]*>[\s\S]*?Created by Prof\. Dan Mecikovsky[\s\S]*?<\/footer>/.test(html)) ok("footer con el copyright");
 else bad("falta el copyright");
 if(/href="index\.html"/.test(html) && /href="seven-gates\.html"/.test(html)) ok("links al home y al hub");
 else bad("falta algun link de vuelta");

@@ -198,7 +198,7 @@ const esp = ["ejercicio","oracion","piedra","columna","respuesta","tiempo verbal
 const cuela = esp.filter(w => new RegExp("\\b" + w + "\\b", "i").test(visible));
 if(cuela.length) bad("hay espanol en el texto del alumno: " + cuela.join(", "));
 else ok("todo el texto que ve el alumno esta en ingles");
-const foot = html.lastIndexOf("Copyright Prof Dan M. Mecikovsky");
+const foot = html.lastIndexOf("Created by Prof. Dan Mecikovsky");
 if(foot > 0 && html.indexOf("<footer", foot - 200) >= 0) ok("footer con el copyright al pie");
 else bad("falta el copyright al pie del documento");
 if(html.indexOf('class="btnlink" href="index.html"') >= 0 && html.indexOf('class="homelink" href="index.html"') >= 0)

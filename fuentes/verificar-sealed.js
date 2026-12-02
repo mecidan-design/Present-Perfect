@@ -172,7 +172,7 @@ console.log("\n== 9. idioma, copyright y vuelta ==");
 const es = ["que ","para ","como ","porque","respuesta","pregunta","verbo ","oracion","hacer","alumno","profesor","ejercicio","juego "];
 const enc = es.filter(w => visible.toLowerCase().includes(w));
 if(enc.length) bad("castellano en el texto visible: " + enc.join(", ")); else ok("todo en ingles para el alumno");
-if(/<footer[^>]*>\s*Copyright Prof Dan M\. Mecikovsky\s*<\/footer>/.test(html)) ok("footer con el copyright");
+if(/<footer[^>]*>[\s\S]*?Created by Prof\. Dan Mecikovsky[\s\S]*?<\/footer>/.test(html)) ok("footer con el copyright");
 else bad("falta el copyright");
 if(/href="index\.html"/.test(html) && /class="btnlink"/.test(html)) ok("link y boton de vuelta al home");
 else bad("falta la vuelta al home");

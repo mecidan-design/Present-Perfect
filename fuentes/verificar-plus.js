@@ -218,7 +218,7 @@ if(raros.length) bad("caracteres fuera del alfabeto latino en el texto visible: 
 else ok("no hay caracteres raros en el texto que ve el alumno");
 
 console.log("\n== 10. copyright y vuelta al home ==");
-if(/<footer[^>]*>\s*Copyright Prof Dan M\. Mecikovsky\s*<\/footer>/.test(html)) ok("footer con el copyright al pie del documento");
+if(/<footer[^>]*>[\s\S]*?Created by Prof\. Dan Mecikovsky[\s\S]*?<\/footer>/.test(html)) ok("footer con el copyright al pie del documento");
 else bad("falta el footer con el copyright");
 if(/href="index\.html"/.test(html)) ok("tiene el link de vuelta al home");
 else bad("falta el link al home");
