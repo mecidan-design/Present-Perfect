@@ -1,0 +1,198 @@
+
+/* ============================================================
+   DONDE CAE LA RESPUESTA CORRECTA (ejercicio 2)
+   Las opciones estan escritas en el mismo orden en los cinco items: sin
+   esto, "haven't" quedaria siempre a la izquierda. Se sortean una vez por
+   sesion y se recalcula el indice.
+   ============================================================ */
+function barajarOpciones(lista){
+  var i, j, k, t;
+  for(i = 0; i < lista.length; i++){
+    var d = lista[i];
+    if(!d || !d.options || d.options.length < 2) continue;
+    var buena = d.options[d.correct];
+    var o = d.options.slice();
+    for(j = o.length - 1; j > 0; j--){
+      k = Math.floor(Math.random() * (j + 1));
+      t = o[j]; o[j] = o[k]; o[k] = t;
+    }
+    d.options = o;
+    d.correct = o.indexOf(buena);
+  }
+}
+(function(){
+  for(var i = 0; i < DATA.trials.length; i++){
+    if(DATA.trials[i].type === "choice") barajarOpciones(DATA.trials[i].items);
+  }
+})();
+
+/* ============================================================
+   LA GRAMATICA DEL EJERCICIO 5
+   El ejercicio es libre: no hay una respuesta a la que comparar. Lo que se
+   comprueba es la ESTRUCTURA: "I have" / "I've" (o "I have never", "I haven't")
+   + un PARTICIPIO. Y que no se repita el verbo, que es lo que pide la consigna.
+   ============================================================ */
+var GRAM = null;
+function gramatica(){
+  if(GRAM) return GRAM;
+  var g = DATA.grammar, base, k, i;
+  GRAM = { part: {}, irreg: {}, regularToo: {}, noVerbo: {}, adv: {}, past: g.pastSimple };
+  for(base in g.irregular){
+    if(Object.prototype.hasOwnProperty.call(g.irregular, base)){
+      GRAM.irreg[base] = g.irregular[base];
+      for(k = 0; k < g.irregular[base].length; k++) GRAM.part[g.irregular[base][k]] = base;
+    }
+  }
+  for(i = 0; i < g.regularToo.length; i++) GRAM.regularToo[g.regularToo[i]] = true;
+  for(i = 0; i < g.notParticiples.length; i++) GRAM.noVerbo[g.notParticiples[i]] = true;
+  for(i = 0; i < g.adverbs.length; i++) GRAM.adv[g.adverbs[i]] = true;
+  return GRAM;
+}
+/* "eated", "taked", "buyed", "swimmed": un verbo irregular tratado como regular */
+function irregularRegularizado(w){
+  var G = gramatica(), c = [], b;
+  c.push(w.slice(0, -2));
+  c.push(w.slice(0, -1));
+  if(/ied$/.test(w)) c.push(w.slice(0, -3) + "y");
+  b = w.slice(0, -2);
+  if(b.length > 2 && b.charAt(b.length - 1) === b.charAt(b.length - 2)) c.push(b.slice(0, -1));
+  for(var i = 0; i < c.length; i++){
+    if(G.irreg[c[i]]) return c[i];
+  }
+  return null;
+}
+/* {ok, base, aviso}: ok si la palabra es un participio posible */
+function esParticipio(w){
+  var G = gramatica();
+  if(G.part[w]) return { ok: true, base: G.part[w] };
+  if(G.regularToo[w]) return { ok: true, base: null };
+  /* "went", "saw", "ate": es el pasado simple, y el participio es otro */
+  if(Object.prototype.hasOwnProperty.call(G.past, w)) return { ok: false, base: G.past[w], pasado: true };
+  if(/^[a-z]{2,}ed$/.test(w) && !G.noVerbo[w]){
+    var b = irregularRegularizado(w);
+    if(b) return { ok: false, base: b, irregular: true };
+    return { ok: true, base: null };
+  }
+  return { ok: false, base: null, irregular: false };
+}
+/* tipo: "done" (cosas que hiciste) o "never" (cosas que nunca hiciste).
+   previos: lo que ya se uso antes en el mismo bloque [{part, linea}].
+   Devuelve {ok, why, tip, solution, participle}. */
+function validarFrase(texto, tipo, previos){
+  var G = gramatica();
+  var s = loose(texto);
+  function R(ok, why, tip, sol, part){
+    return { ok: ok, why: why, tip: tip, solution: sol, participle: part || null };
+  }
+  var solHecho = "I have + the past participle";
+  var solNunca = "I have never + the past participle";
+  if(!s) return R(false, "This line is empty. Write a whole sentence.",
+                  tipo === "done" ? "Start with I have and then the past participle: I have been to New York." :
+                                    "Start with I have never or I haven't, and then the past participle.",
+                  tipo === "done" ? solHecho : solNunca);
+  var t = s.split(" "), i = 0, negado = false;
+
+  if(tipo === "done"){
+    if(t[0] === "i" && t[1] === "have") i = 2;
+    else if(t[0] === "ive") i = 1;
+    else return R(false,
+      "A sentence about something you have done starts with I have (or I've) and then the past participle.",
+      "Like the example: I have been to New York.", solHecho);
+    if(t[i] === "never" || t[i] === "not" || t[i] === "havent"){
+      return R(false,
+        "This block is for things you HAVE done, so the sentence is positive: no never and no not.",
+        "The things you have never done go in the next block.", solHecho);
+    }
+    if(G.adv[t[i]] && t[i] !== "ever") i++;
+  } else {
+    if(t[0] === "i" && t[1] === "have" && t[2] === "never") i = 3;
+    else if(t[0] === "ive" && t[1] === "never") i = 2;
+    else if(t[0] === "i" && t[1] === "havent"){ i = 2; negado = true; }
+    else if(t[0] === "i" && t[1] === "have" && t[2] === "not"){ i = 3; negado = true; }
+    else return R(false,
+      "A sentence about something you have never done starts with I have never, I've never or I haven't, and then the past participle.",
+      "Like the examples: I have never eaten octopus / I haven't seen a dolphin in my life.", solNunca);
+    if(negado && t[i] === "ever") i++;
+  }
+
+  var w = t[i];
+  if(!w) return R(false, "After have you need a verb in the past participle.",
+                  "Example: I have been to New York.", tipo === "done" ? solHecho : solNunca);
+  var p = esParticipio(w);
+  if(!p.ok){
+    if(p.pasado){
+      var fp = G.irreg[p.base][0];
+      return R(false,
+        "“" + w + "” is the past simple, not the past participle. The participle of " + p.base + " is " + fp + ".",
+        "After have or has you always need the past participle: " + (tipo === "never" ? "I have never " : "I have ") + fp + ".",
+        "I have " + (tipo === "never" ? "never " : "") + fp);
+    }
+    if(p.irregular){
+      var forma = G.irreg[p.base][0];
+      return R(false,
+        "“" + w + "” is not a past participle. " + p.base.charAt(0).toUpperCase() + p.base.slice(1) +
+        " is an irregular verb: its participle is " + forma + ".",
+        "Irregular verbs do not take -ed. Look in the Hero’s Codex.",
+        "I have " + (tipo === "never" ? "never " : "") + forma);
+    }
+    return R(false,
+      "“" + w + "” is not a past participle I recognise. Check the verb: regular verbs end in -ed, and the irregular ones you learn by heart.",
+      "After have or has you always need the past participle, not the base form and not the past simple.",
+      tipo === "done" ? solHecho : solNunca);
+  }
+  var part = w;
+  if(tipo === "done" && previos){
+    for(var k = 0; k < previos.length; k++){
+      if(previos[k].part === part){
+        return R(false,
+          "You already used “" + part + "” in line " + previos[k].linea + ". The task says to use different verbs.",
+          "Choose another verb for this line.",
+          "A different verb: I have + a participle that is not " + part, part);
+      }
+    }
+  }
+  return R(true,
+    "Good: " + (tipo === "never" ? "never" : "have") + " + the past participle “" + part + "”.",
+    tipo === "done" ? "Every line needs its own verb." : "Everything after the participle is yours.",
+    null, part);
+}
+
+/* ---------- el ejercicio 5 ---------- */
+function renderFreeWrite(st, t){
+  var b, n = 0;
+  for(b = 0; b < t.blocks.length; b++){
+    (function(blk){
+      var caja = el("div", "fwblock");
+      caja.appendChild(el("p", "fwtitle", blk.title));
+      caja.appendChild(el("p", "fwexample", blk.example));
+      var lineas = [];
+      for(var i = 0; i < blk.lines; i++){
+        n++;
+        var item = el("div", "item");
+        var fila = el("div", "sline");
+        fila.appendChild(el("span", "rn", String(n)));
+        var inp = mkInput("w-l", blk.placeholder);
+        fila.appendChild(inp);
+        item.appendChild(fila);
+        caja.appendChild(item);
+        var ent = { kind: "free", inputs: [{ el: inp, answers: [] }], data: { n: n },
+                    holder: item, exp: item };
+        lineas.push(ent);
+        (function(ent, idx){
+          ent.evaluar = function(){
+            var previos = [];
+            if(blk.different){
+              for(var k = 0; k < idx; k++){
+                var pr = validarFrase(lineas[k].inputs[0].el.value, blk.kind, []);
+                if(pr.participle) previos.push({ part: pr.participle, linea: lineas[k].data.n });
+              }
+            }
+            return validarFrase(ent.inputs[0].el.value, blk.kind, previos);
+          };
+        })(ent, i);
+        st.entries.push(ent);
+      }
+      st.body.appendChild(caja);
+    })(t.blocks[b]);
+  }
+}

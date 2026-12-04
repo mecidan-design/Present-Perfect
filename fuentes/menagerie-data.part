@@ -1,0 +1,301 @@
+<script id="data-block">
+/* ============================================================
+   SOLO CONTENIDO. Ni una referencia al DOM en este bloque.
+   ============================================================
+   THE MENAGERIE DOOR - present perfect, a partir de una hoja de
+   "All Clear 2, page 88" que mando el profesor (PDF escaneado: son
+   imagenes, no tiene capa de texto, asi que la transcripcion esta hecha
+   leyendo las paginas y se comprueba con verificar-menagerie.js).
+
+   Cinco ejercicios, en el orden de la hoja:
+     1  completar un texto con el present perfect de los verbos entre parentesis
+     2  elegir haven't / hasn't
+     3  ordenar las palabras para armar preguntas
+     4  contestar esas preguntas con una respuesta corta
+     5  escribir diez oraciones propias (cinco con "have done", cinco con "never")
+
+   EL TEXTO VA LITERAL: las consignas, las oraciones y hasta las barras
+   desparejas de las palabras a ordenar estan como en la hoja. Lo que parece
+   un error de tipeo no se toco: se avisa aparte (ver el resumen de la entrega).
+
+   Quedan afuera de la hoja, y por que: las dos figuras de la autora (la
+   chica sobre el elefante y la figurita de despedida) y el "THE END!!!!!!":
+   son dibujos personales y adornos, no ejercicios. La pregunta de la burbuja
+   ("Have you ever ridden an elephant?") SI esta: es texto.
+
+   Los ejercicios 4 y 5 son de respuesta propia: no hay una unica respuesta
+   correcta. El 4 acepta si Y no, pero exige el pronombre y el helper correctos.
+   El 5 no corrige el contenido sino la ESTRUCTURA: have / has + participio,
+   y verbos distintos (como pide la consigna).
+   ============================================================ */
+var DATA = {
+
+meta: {
+  chapter: "Present Perfect Quest · Stop VII",
+  title: "The Menagerie Door",
+  sub: "Behind this door lives the royal menagerie. There is an eco-hotel at the edge of the forest, a tiger that has escaped, a snake that somebody has seen and a bear that nobody has touched. Five guardians, five exercises, and the last one is about you.",
+  verbs: "from All Clear 2, page 88 &middot; have / has + past participle"
+},
+
+trials: [
+
+/* ============================================================
+   1 - completar el texto
+   ============================================================ */
+{
+  key: "m1", icon: "scroll",
+  medal: "Eco-Hotels",
+  title: "The Eco-Hotel Report",
+  sub: "Complete the text with the present perfect form of the verbs in brackets:",
+  type: "cloze",
+  note: {
+    title: "The present perfect",
+    lines: [ "Have/has + past participle" ]
+  },
+  text: "Ecotourism {1} (become) popular in the last few years. People {2} (build) eco-hotels all over the world. They are good for the environment. They {3} (receive) a lot of publicity and the public reaction {4} (be) very positive. The hotels use 100% organic cotton towels and solar energy. In general, water and electricity consumption in the hotels {5} (fall).",
+  items: [
+    { n: 1, verb: "become", answers: ["has become", "'s become"], solution: "has become",
+      mal: ["have become", "became", "has became"],
+      why: "Ecotourism is one thing, so it takes has + the past participle. Become is irregular: become - became - become.",
+      tip: "One thing or one person: has. More than one: have." },
+    { n: 2, verb: "build", answers: ["have built", "'ve built"], solution: "have built",
+      mal: ["has built", "built", "have builded"],
+      why: "People means more than one person, so it takes have + the past participle. Build is irregular: build - built - built.",
+      tip: "People is plural: have. The participle of build is built." },
+    { n: 3, verb: "receive", answers: ["have received", "'ve received"], solution: "have received",
+      mal: ["has received", "received", "have receive"],
+      why: "They is plural, so it takes have + the past participle. Receive is regular: received.",
+      tip: "They always takes have, never has." },
+    { n: 4, verb: "be", answers: ["has been", "'s been"], solution: "has been",
+      mal: ["have been", "was", "has be"],
+      why: "The public reaction is one thing, so it takes has + the past participle. Be is irregular: be - was - been.",
+      tip: "The word before the gap is reaction, and reaction is singular: has." },
+    { n: 5, verb: "fall", answers: ["has fallen", "'s fallen"], solution: "has fallen",
+      mal: ["have fallen", "fell", "has fell"],
+      why: "Consumption is one thing, so it takes has + the past participle. Fall is irregular: fall - fell - fallen.",
+      tip: "Do not look at the word just before the gap (hotels). The subject is consumption." }
+  ]
+},
+
+/* ============================================================
+   2 - haven't / hasn't
+   ============================================================ */
+{
+  key: "m2", icon: "shield",
+  medal: "Tick",
+  title: "Haven't or Hasn't",
+  sub: "Tick the correct words: click the word you choose.",
+  bubble: "Have you ever ridden an elephant?",
+  type: "choice",
+  lines: [
+    { text: "We {1} had meat for lunch today." },
+    { text: "My school {2} stopped using paper." },
+    { text: "The tiger {3} escaped." },
+    { text: "I {4} tried organic chocolate." },
+    { text: "My friends {5} left school." }
+  ],
+  items: [
+    { n: 1, options: ["haven't", "hasn't"], correct: 0,
+      why: "We is plural, so the negative is haven't. Have - had - had: we haven't had.",
+      tip: "I, you, we and they take haven't. He, she, it and one thing take hasn't." },
+    { n: 2, options: ["haven't", "hasn't"], correct: 1,
+      why: "My school is one thing, so the negative is hasn't.",
+      tip: "One school, one tiger, one person: hasn't." },
+    { n: 3, options: ["haven't", "hasn't"], correct: 1,
+      why: "The tiger is one animal, so the negative is hasn't.",
+      tip: "he, she, it and the tiger: hasn't." },
+    { n: 4, options: ["haven't", "hasn't"], correct: 0,
+      why: "I always takes haven't, never hasn't.",
+      tip: "I haven't, you haven't, we haven't, they haven't." },
+    { n: 5, options: ["haven't", "hasn't"], correct: 0,
+      why: "My friends means more than one person, so the negative is haven't.",
+      tip: "Look for the s in friends: it is plural, so haven't." }
+  ]
+},
+
+/* ============================================================
+   3 - ordenar las palabras (las barras, tal cual estan en la hoja)
+   ============================================================ */
+{
+  key: "m3", icon: "sword",
+  medal: "Questions",
+  title: "The Question Puzzle",
+  sub: "Order the words to make questions. Write the whole question.",
+  type: "write",
+  items: [
+    { n: "a", prompt: "had/ your family / a pet rabbit / has/?",
+      answers: ["has your family had a pet rabbit"],
+      solution: "Has your family had a pet rabbit?",
+      mal: ["your family has had a pet rabbit", "have your family had a pet rabbit", "has your family have a pet rabbit"],
+      why: "A present perfect question starts with Has or Have. Your family is one group, so it is Has: Has + your family + had + a pet rabbit.",
+      tip: "Has or Have + the person + the past participle. The helper goes first." },
+    { n: "b", prompt: "a dangerous snake/ have / your friends/ seen/ ?",
+      answers: ["have your friends seen a dangerous snake"],
+      solution: "Have your friends seen a dangerous snake?",
+      mal: ["has your friends seen a dangerous snake", "your friends have seen a dangerous snake", "have your friends saw a dangerous snake"],
+      why: "Your friends is plural, so the question starts with Have: Have + your friends + seen + a dangerous snake.",
+      tip: "Plural people: Have. And after Have the verb is seen, not saw." },
+    { n: "c", prompt: "you / swum with fish / have / in a river / ?",
+      answers: ["have you swum with fish in a river", "have you swum in a river with fish"],
+      solution: "Have you swum with fish in a river?",
+      mal: ["you have swum with fish in a river", "has you swum with fish in a river", "have you swam with fish in a river"],
+      why: "You always takes Have: Have + you + swum + with fish in a river. Swim is irregular: swim - swam - swum.",
+      tip: "swam is the past simple. After Have you need swum, with a u." },
+    { n: "d", prompt: "touched / a bear / you / have / ?",
+      answers: ["have you touched a bear"],
+      solution: "Have you touched a bear?",
+      mal: ["you have touched a bear", "has you touched a bear", "have you touch a bear"],
+      why: "You takes Have, and the helper goes first: Have + you + touched + a bear. Touch is regular: touched.",
+      tip: "A question is the statement with the helper put at the front." },
+    { n: "e", prompt: "your mum / taken photos / has / in a zoo / ?",
+      answers: ["has your mum taken photos in a zoo"],
+      solution: "Has your mum taken photos in a zoo?",
+      mal: ["have your mum taken photos in a zoo", "your mum has taken photos in a zoo", "has your mum took photos in a zoo"],
+      why: "Your mum is one person, so the question starts with Has: Has + your mum + taken + photos in a zoo. Take is irregular: take - took - taken.",
+      tip: "One person: Has. And taken, not took." }
+  ]
+},
+
+/* ============================================================
+   4 - respuestas cortas (respuesta propia: vale si y no)
+   ============================================================ */
+{
+  key: "m4", icon: "bolt",
+  medal: "Short Answers",
+  title: "Short Answers",
+  sub: "Answer The Questions in exercise 3 with a short answer:",
+  type: "write",
+  note: {
+    title: "Example",
+    lines: [ "Ex: yes, I have / No, I haven't / Yes, she has .... etc" ],
+    warning: "Both yes and no can be right: it is about your life. What has to be right is the helper (have or has) and the person."
+  },
+  items: [
+    { n: "a", prompt: "Short answer for question a", keyword: "your family",
+      answers: ["yes we have", "no we haven't", "no we have not",
+                "yes they have", "no they haven't", "no they have not",
+                "yes it has", "no it hasn't", "no it has not"],
+      solution: "Yes, we have. / No, we haven't.",
+      mal: ["yes i have", "yes we has", "yes we do", "no we hasn't"],
+      why: "The question is Has your family...? and it is about your family, so the person changes: we (they and it are fine too). Yes, we have / No, we haven't.",
+      tip: "A short answer is Yes or No + the person + have or has. You do not say the verb again." },
+    { n: "b", prompt: "Short answer for question b", keyword: "your friends",
+      answers: ["yes they have", "no they haven't", "no they have not"],
+      solution: "Yes, they have. / No, they haven't.",
+      mal: ["yes i have", "yes they has", "no they hasn't", "yes we have"],
+      why: "The question is about your friends, and your friends becomes they. They takes have: Yes, they have / No, they haven't.",
+      tip: "your friends = they. They never takes has." },
+    { n: "c", prompt: "Short answer for question c", keyword: "you",
+      answers: ["yes i have", "no i haven't", "no i have not"],
+      solution: "Yes, I have. / No, I haven't.",
+      mal: ["yes i has", "yes you have", "yes i do", "no i hasn't"],
+      why: "The question is about you, so you answer about yourself: I. I takes have: Yes, I have / No, I haven't.",
+      tip: "Have you...? gets the answer with I: Yes, I have." },
+    { n: "d", prompt: "Short answer for question d", keyword: "you",
+      answers: ["yes i have", "no i haven't", "no i have not"],
+      solution: "Yes, I have. / No, I haven't.",
+      mal: ["yes i has", "yes you have", "no i hasn't", "yes i touched"],
+      why: "Again the question is about you, so the answer is I + have: Yes, I have / No, I haven't.",
+      tip: "Do not answer with the verb: not Yes, I touched. Just Yes, I have." },
+    { n: "e", prompt: "Short answer for question e", keyword: "your mum",
+      answers: ["yes she has", "no she hasn't", "no she has not"],
+      solution: "Yes, she has. / No, she hasn't.",
+      mal: ["yes she have", "no she haven't", "yes he has", "yes i have"],
+      why: "The question is about your mum, so she. She takes has: Yes, she has / No, she hasn't.",
+      tip: "your mum = she, and she takes has. It is the same as the example: Yes, she has." }
+  ]
+},
+
+/* ============================================================
+   5 - escritura propia
+   ============================================================ */
+{
+  key: "m5", icon: "crown",
+  medal: "Writing",
+  title: "Writing",
+  sub: "Now it is about you. Write sentences in the present perfect about your own life.",
+  type: "freewrite",
+  blocks: [
+    { kind: "done", different: true, lines: 5, placeholder: "I have ...",
+      title: "Write five things you have done in your life (USE DIFFERENT VERBS)",
+      example: "Example: I have been to New York" },
+    { kind: "never", different: false, lines: 5, placeholder: "I have never ...",
+      title: "Write five things you have never done in your life",
+      example: "Example: I have never eaten octopus/ I haven't seen a dolphin in my life..." }
+  ]
+}
+
+],
+
+/* ---------- la gramatica del ejercicio 5 ----------
+   El ejercicio 5 es libre, asi que no se compara con una respuesta: se
+   comprueba que lo que sigue a have / has sea un PARTICIPIO. Para no
+   rechazar un verbo correcto que el chico elija, la lista de irregulares es
+   amplia (no solo los de la Quest); los regulares se reconocen por -ed. */
+grammar: {
+  irregular: {
+    arise: ["arisen"], awake: ["awoken"], be: ["been"], bear: ["borne"], beat: ["beaten"],
+    become: ["become"], begin: ["begun"], bend: ["bent"], bet: ["bet"], bind: ["bound"],
+    bite: ["bitten"], bleed: ["bled"], blow: ["blown"], break: ["broken"], breed: ["bred"],
+    bring: ["brought"], build: ["built"], burn: ["burnt"], burst: ["burst"], buy: ["bought"],
+    cast: ["cast"], catch: ["caught"], choose: ["chosen"], cling: ["clung"], come: ["come"],
+    cost: ["cost"], creep: ["crept"], cut: ["cut"], deal: ["dealt"], dig: ["dug"],
+    do: ["done"], draw: ["drawn"], dream: ["dreamt"], drink: ["drunk"], drive: ["driven"],
+    eat: ["eaten"], fall: ["fallen"], feed: ["fed"], feel: ["felt"], fight: ["fought"],
+    find: ["found"], flee: ["fled"], fling: ["flung"], fly: ["flown"], forbid: ["forbidden"],
+    forget: ["forgotten"], forgive: ["forgiven"], freeze: ["frozen"], get: ["got", "gotten"],
+    give: ["given"], go: ["gone"], grind: ["ground"], grow: ["grown"], hang: ["hung"],
+    have: ["had"], hear: ["heard"], hide: ["hidden"], hit: ["hit"], hold: ["held"],
+    hurt: ["hurt"], keep: ["kept"], kneel: ["knelt"], know: ["known"], lay: ["laid"],
+    lead: ["led"], learn: ["learnt"], leave: ["left"], lend: ["lent"], let: ["let"],
+    lie: ["lain"], light: ["lit"], lose: ["lost"], make: ["made"], mean: ["meant"],
+    meet: ["met"], overcome: ["overcome"], pay: ["paid"], put: ["put"], quit: ["quit"],
+    read: ["read"], ride: ["ridden"], ring: ["rung"], rise: ["risen"], run: ["run"],
+    say: ["said"], see: ["seen"], seek: ["sought"], sell: ["sold"], send: ["sent"],
+    set: ["set"], sew: ["sewn"], shake: ["shaken"], shine: ["shone"], shoot: ["shot"],
+    show: ["shown"], shrink: ["shrunk"], shut: ["shut"], sing: ["sung"], sink: ["sunk"],
+    sit: ["sat"], sleep: ["slept"], slide: ["slid"], speak: ["spoken"], speed: ["sped"],
+    spend: ["spent"], spill: ["spilt"], spin: ["spun"], spit: ["spat"], split: ["split"],
+    spread: ["spread"], spring: ["sprung"], stand: ["stood"], steal: ["stolen"], stick: ["stuck"],
+    sting: ["stung"], strike: ["struck"], swear: ["sworn"], sweep: ["swept"], swim: ["swum"],
+    swing: ["swung"], take: ["taken"], teach: ["taught"], tear: ["torn"], tell: ["told"],
+    think: ["thought"], throw: ["thrown"], understand: ["understood"], undo: ["undone"],
+    wake: ["woken"], wear: ["worn"], weave: ["woven"], weep: ["wept"], win: ["won"],
+    wind: ["wound"], withdraw: ["withdrawn"], write: ["written"], prove: ["proven"], upset: ["upset"]
+  },
+  /* el pasado simple de los irregulares cuyo pasado NO es igual al participio:
+     es el error mas comun ("I have went", "I have saw"), y merece un mensaje
+     que diga cual es el participio correcto */
+  pastSimple: {
+    arose: "arise", awoke: "awake", was: "be", were: "be", began: "begin", bit: "bite", blew: "blow",
+    broke: "break", chose: "choose", came: "come", did: "do", drew: "draw", drank: "drink", drove: "drive",
+    ate: "eat", fell: "fall", flew: "fly", forgot: "forget", froze: "freeze", gave: "give", went: "go",
+    grew: "grow", hid: "hide", knew: "know", rang: "ring", rose: "rise", ran: "run", saw: "see",
+    shook: "shake", sang: "sing", sank: "sink", spoke: "speak", stole: "steal", swam: "swim", took: "take",
+    tore: "tear", threw: "throw", woke: "wake", wore: "wear", wrote: "write", rode: "ride", forgave: "forgive"
+  },
+  /* verbos que tienen DOS participios correctos: el regular con -ed tambien vale */
+  regularToo: ["showed", "learned", "burned", "dreamed", "spelled", "spilled", "smelled", "lighted",
+               "sewed", "proved", "waked", "leaned", "leaped", "kneeled", "spoiled", "hanged",
+               "shined", "speeded", "dwelled", "sawed", "mowed", "sowed", "swelled", "lied",
+               "wedded", "knitted", "dived", "strived"],
+  /* palabras que terminan en -ed y no son participios */
+  notParticiples: ["need", "feed", "seed", "weed", "deed", "heed", "reed", "speed", "bleed", "breed",
+                   "creed", "greed", "tweed", "proceed", "succeed", "exceed", "indeed", "hundred",
+                   "naked", "wicked", "bed", "red", "shed", "wed", "sled", "fled"],
+  /* adverbios que pueden ir entre have y el participio ("I have already visited") */
+  adverbs: ["already", "just", "once", "twice", "often", "also", "really", "even", "finally",
+            "recently", "always", "actually", "sometimes", "ever"]
+},
+
+/* ---------- CODEX ---------- */
+codex: [
+  { name: "Regular", pattern: "The past participle ends in -ed.",
+    pairs: [["escape","escaped"],["receive","received"],["stop","stopped"],["touch","touched"],["try","tried"]] },
+  { name: "Irregular", pattern: "The past participle does not end in -ed. These ones you learn by heart.",
+    pairs: [["be","been"],["become","become"],["build","built"],["fall","fallen"],["have","had"],
+            ["leave","left"],["see","seen"],["swim","swum"],["take","taken"]] }
+]
+
+};
+</script>

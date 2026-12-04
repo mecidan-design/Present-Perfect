@@ -1,0 +1,43 @@
+
+/* =========================================================
+   LO PROPIO DE ESTA PUERTA: la burbuja del elefante y el ejercicio
+   de escritura libre. El resto es el mismo motor y la misma ropa.
+   ========================================================= */
+
+/* ---------- vuelta al home (igual que en el resto del sitio) ---------- */
+.bottomnav{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:4px 0 32px}
+a.btnlink{
+  text-decoration:none;display:inline-flex;align-items:center;gap:.5em;
+  font-family:var(--head);font-weight:700;font-size:.95rem;letter-spacing:.7px;color:#2b1c07;
+  background:linear-gradient(180deg,var(--gold-lt),var(--gold));
+  border:3px solid #2b1c07;border-radius:999px;padding:10px 24px;
+  box-shadow:5px 5px 0 #2b1c07;transition:transform .07s, box-shadow .07s;
+}
+a.btnlink:hover{filter:brightness(1.07)}
+a.btnlink:active{transform:translate(5px,5px);box-shadow:0 0 0 #2b1c07}
+a.btnlink.alt{background:var(--parch)}
+
+/* ---------- la firma al pie: el enlace hereda el color del footer ---------- */
+footer.site a{color:inherit;text-decoration:none}
+footer.site a:hover,footer.site a:focus{text-decoration:underline}
+
+/* ---------- la burbuja de la hoja: "Have you ever ridden an elephant?" ---------- */
+.bubble{
+  position:relative;margin:0 0 20px 14px;padding:14px 20px;max-width:30rem;
+  font-family:var(--head);font-weight:700;font-size:1.15rem;letter-spacing:.4px;color:#3d1470;
+  background:#fffdf4;border:3px solid #2b1c07;border-radius:26px;box-shadow:5px 5px 0 var(--teal);
+}
+.bubble:before{
+  content:"";position:absolute;left:26px;bottom:-14px;width:22px;height:22px;
+  background:#fffdf4;border-right:3px solid #2b1c07;border-bottom:3px solid #2b1c07;
+  transform:rotate(45deg);
+}
+
+/* ---------- el ejercicio de escritura libre ---------- */
+.fwblock{margin-bottom:22px}
+.fwtitle{font-family:var(--head);font-weight:900;font-size:1.02rem;letter-spacing:.5px;margin:0 0 4px}
+.fwexample{font-style:italic;color:#5c4a2c;font-size:.92rem;margin:0 0 10px}
+.sline input.w-l{flex:1 1 auto;width:auto;min-width:0}
+
+/* las tarjetas inclinadas no pueden mover la pagina de costado */
+body{overflow-x:hidden}

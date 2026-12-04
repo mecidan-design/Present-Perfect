@@ -2,7 +2,7 @@
 <div class="wrap">
 
   <div class="hero">
-    <span class="chapter">Present Perfect Quest &middot; Stop VII</span>
+    <span class="chapter">Present Perfect Quest &middot; Stop VIII</span>
     <h1 class="big">The Citadel of Five Doors</h1>
     <p>Hero, this is the last stop of the quest. Five doors stand between you and the treasure, and behind every door there is a game waiting for you. Win a game, the door opens and one digit of the code is yours. Open the five doors, type the code and take what the citadel has been hiding all this time.</p>
     <div class="verbline">ever &middot; never &middot; for &middot; since &middot; third forms</div>
@@ -108,7 +108,7 @@
 
 <nav class="bottomnav">
   <a class="btnlink" href="index.html">&laquo; Back to Present Perfect Quest</a>
-  <a class="btnlink alt" href="bridge-of-then-and-now.html">&laquo; The Bridge of Then and Now</a>
+  <a class="btnlink alt" href="menagerie-door.html">&laquo; The Menagerie Door</a>
 </nav>
 
 <footer class="site">Copyright Prof Dan M. Mecikovsky</footer>
